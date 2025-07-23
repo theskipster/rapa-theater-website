@@ -1,0 +1,34 @@
+{
+  "name": "rapa-headless-website",
+  "version": "0.1.0",
+  "description": "Russell Association for the Performing Arts - Headless Website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@wix/blog": "^1.0.453",
+    "@wix/data": "^1.0.0",
+    "@wix/ecom": "^1.0.0",
+    "@wix/events": "^1.0.0",
+    "@wix/members": "^1.0.0",
+    "@wix/redirects": "^1.0.0",
+    "@wix/sdk": "^1.12.0",
+    "@wix/stores": "^1.0.0",
+    "js-cookie": "^3.0.5",
+    "next": "14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/js-cookie": "^3.0.0",
+    "@types/node": "^20.8.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "14.0.0",
+    "typescript": "^5.2.0"
+  }
+}

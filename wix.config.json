@@ -1,0 +1,31 @@
+{
+    "siteId": "589519ec-0677-4fe1-a83b-121573bb7866",
+    "metaSiteId": "589519ec-0677-4fe1-a83b-121573bb7866",
+    "appName": "rapa-website",
+    "template": "headless",
+    "version": "1.0.0",
+    "description": "Russell Association for the Performing Arts - Official Website",
+    "homepage": "https://rapa.ca",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/rapa/website.git"
+    },
+    "keywords": [
+        "rapa",
+        "performing-arts",
+        "russell",
+        "theater",
+        "wix-headless"
+    ],
+    "author": "RAPA",
+    "license": "MIT",
+    "dependencies": {
+        "@wix/sdk": "latest",
+        "@wix/api-client": "latest",
+        "@wix/events": "latest",
+        "@wix/members": "latest",
+        "@wix/data": "latest",
+        "@wix/blog": "latest",
+        "@wix/ricos": "latest"
+    }
+}

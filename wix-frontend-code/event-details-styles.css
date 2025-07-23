@@ -1,0 +1,308 @@
+/* CSS for Event Details Page Cast Display - Enhanced RAPA Design */
+/* Add this CSS to your Wix Studio page's custom CSS */
+
+/* Enhanced RAPA Color Variables */
+:root {
+    --rapa-burgundy: #722f37;
+    --rapa-gold: #d4af37;
+    --rapa-copper: #b87333;
+    --rapa-deep-red: #8b2635;
+    --rapa-mahogany: #4a1f25;
+    --rapa-bronze: #cd7f32;
+    --rapa-champagne: #f7e7ce;
+    --rapa-pearl: #faf8f5;
+    --rapa-cream: #f5f2e8;
+    --rich-burgundy: #5d2429;
+    --bright-gold: #e6c547;
+}
+
+/* Cast Section Styling */
+.cast-section {
+    margin: 40px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--rapa-cream) 0%, var(--rapa-pearl) 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 8px 32px rgba(139, 38, 53, 0.08);
+}
+
+.cast-section h2 {
+    color: var(--rapa-mahogany);
+    font-size: 2.4em;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.cast-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(135deg, var(--rapa-gold) 0%, var(--rapa-bronze) 100%);
+    border-radius: 2px;
+}
+
+/* Cast Member Card Styling - Enhanced */
+.cast-member-card {
+    background: linear-gradient(135deg, #ffffff 0%, var(--rapa-pearl) 100%);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 15px;
+    box-shadow: 0 6px 25px rgba(139, 38, 53, 0.12);
+    transition: all 0.4s ease;
+    border: 2px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.cast-member-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--rapa-gold) 0%, var(--rapa-copper) 100%);
+}
+
+.cast-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(139, 38, 53, 0.2);
+    border-color: var(--rapa-gold);
+}
+
+/* Actor Image Styling - Enhanced */
+.actor-image {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 25px;
+    display: block;
+    border: 4px solid var(--rapa-champagne);
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(139, 38, 53, 0.15);
+}
+
+.cast-member-card:hover .actor-image {
+    border-color: var(--rapa-gold);
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+}
+
+/* Actor Name Styling - Enhanced */
+.actor-name {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--rapa-mahogany);
+    text-align: center;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Actor Specialties - Enhanced */
+.actor-specialties {
+    font-size: 0.95em;
+    color: var(--rapa-burgundy);
+    text-align: center;
+    margin-bottom: 18px;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Actor Bio Styling - Enhanced */
+.actor-bio {
+    color: var(--rich-burgundy);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    text-align: justify;
+    font-size: 1em;
+}
+
+.actor-bio.collapsed {
+    max-height: 100px;
+    overflow: hidden;
+    position: relative;
+}
+
+.actor-bio.collapsed::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, var(--rapa-pearl));
+}
+
+/* Expand Bio Button - Enhanced */
+.expand-bio-btn {
+    background: linear-gradient(135deg, var(--rapa-gold) 0%, var(--rapa-bronze) 100%);
+    color: var(--rapa-mahogany);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+.expand-bio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    background: linear-gradient(135deg, var(--bright-gold) 0%, var(--rapa-copper) 100%);
+}
+
+/* Production Info Styling - Enhanced */
+/* Production Info Styling - Enhanced */
+.production-info {
+    background: var(--gradient-primary);
+    color: var(--rapa-pearl);
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 45px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(139, 38, 53, 0.25);
+}
+
+.production-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(205, 127, 50, 0.12) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.production-title {
+    font-size: 3.2em;
+    font-weight: 800;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 8px rgba(74, 31, 37, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+}
+
+.production-details {
+    font-size: 1.2em;
+    margin: 12px 0;
+    opacity: 0.95;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+.poster-image {
+    max-width: 320px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(74, 31, 37, 0.4);
+    margin: 25px auto;
+    display: block;
+    border: 3px solid var(--rapa-champagne);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.poster-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 40px rgba(74, 31, 37, 0.5);
+}
+
+/* Filter Section - Enhanced */
+.cast-filter {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.cast-filter input {
+    padding: 15px 25px;
+    border: 2px solid var(--rapa-champagne);
+    border-radius: 30px;
+    font-size: 1em;
+    width: 320px;
+    max-width: 100%;
+    outline: none;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #ffffff 0%, var(--rapa-pearl) 100%);
+    color: var(--rapa-mahogany);
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(139, 38, 53, 0.08);
+}
+
+.cast-filter input:focus {
+    border-color: var(--rapa-gold);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+    transform: translateY(-1px);
+}
+
+.cast-filter input::placeholder {
+    color: var(--rapa-burgundy);
+    opacity: 0.7;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+    .cast-member-card {
+        margin: 12px 0;
+        padding: 25px;
+    }
+
+    .actor-image {
+        width: 130px;
+        height: 130px;
+    }
+
+    .production-title {
+        font-size: 2.4em;
+        letter-spacing: 1px;
+    }
+
+    .cast-filter input {
+        width: 280px;
+        padding: 12px 20px;
+    }
+    
+    .cast-section h2 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .cast-section {
+        padding: 25px 20px;
+        margin: 30px 0;
+    }
+
+    .production-info {
+        padding: 30px 25px;
+    }
+
+    .production-title {
+        font-size: 1.8em;
+    }
+
+    .actor-name {
+        font-size: 1.2em;
+    }
+}

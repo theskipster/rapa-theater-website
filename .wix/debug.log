@@ -1,0 +1,68 @@
+----- CLI crash report at 2025-07-22T03:23:17.065Z
+Error Trace
+FailedToIdentifyProgramFlow: FailedToIdentifyProgramFlow
+    at _Command.<anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli/src/program.ts:73:15)
+    at _Command.emit (node:events:524:28)
+    at _Command._parseCommand (/usr/local/share/npm-global/lib/node_modules/node_modules/commander/lib/command.js:1607:14)
+    at _Command.parseAsync (/usr/local/share/npm-global/lib/node_modules/node_modules/commander/lib/command.js:1104:16)
+    at <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli/src/index.tsx:80:39)
+Error Info
+{}
+----- CLI crash report at 2025-07-22T03:27:06.260Z
+Error Trace
+InvalidConfigSchemaError: InvalidConfigSchemaError
+    at readWixConfig (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/files/wix.config.ts:17:9)
+    at async loadProjectModel (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/model.tsx:13:18)
+    at async runCommand (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/render-command.tsx:66:17)
+    at async renderCommand (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/render-command.tsx:36:3)
+    at async _Command.<anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/dev.tsx:19:7)
+    at async _Command.parseAsync (/usr/local/share/npm-global/lib/node_modules/node_modules/commander/lib/command.js:1104:5)
+    at async <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli/src/index.tsx:80:25)
+caused by: ZodError: [
+  {
+    "validation": "uuid",
+    "code": "invalid_string",
+    "message": "Invalid uuid",
+    "path": [
+      "siteId"
+    ]
+  }
+]
+    at Object.get error (/usr/local/share/npm-global/lib/node_modules/node_modules/zod/lib/index.mjs:587:31)
+    at readWixConfig (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/files/wix.config.ts:20:24)
+    at async loadProjectModel (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/model.tsx:13:18)
+    at async runCommand (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/render-command.tsx:66:17)
+    at async renderCommand (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/render-command.tsx:36:3)
+    at async _Command.<anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/commands/dev.tsx:19:7)
+    at async _Command.parseAsync (/usr/local/share/npm-global/lib/node_modules/node_modules/commander/lib/command.js:1104:5)
+    at async <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli/src/index.tsx:80:25)
+Error Info
+{}
+----- CLI crash report at 2025-07-23T01:44:27.976Z
+Error Trace
+FailedToInitializeSiteFsManager: FailedToInitializeSiteFsManager
+    at <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/site-fs-manager.ts:14:13)
+    at async createSiteFsManager (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/site-fs-manager.ts:12:21)
+    at async <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/components/DevCommand/DevEnvironment.tsx:40:27)
+caused by: Error: ENOENT: no such file or directory, scandir '/workspaces/rapa_ca/src'
+    at async Object.readdir (node:internal/fs/promises:952:18)
+    at async getFoldersInPath (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/state/stateBuilder.js:5:21)
+    at async getPages (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/state/stateBuilder.js:21:25)
+    at async getAllPageFolders (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/state/stateBuilder.js:35:12)
+    at async buildPagesState (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/state/stateBuilder.js:39:26)
+    at async buildState (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/state/state.js:7:19)
+    at async Function.create (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/wixSiteFSManager.js:11:23)
+    at async createSiteFsManager (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/site-fs-manager.ts:12:21)
+    at async <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/components/DevCommand/DevEnvironment.tsx:40:27)
+Error Info
+{}
+----- CLI crash report at 2025-07-23T01:45:33.473Z
+Error Trace
+FailedToGetSiteFsManagerDocument: FailedToGetSiteFsManagerDocument
+    at Object.getDocument (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/site-fs-manager.ts:39:15)
+    at async Promise.all (index 1)
+    at async <anonymous> (/usr/local/share/npm-global/lib/node_modules/@wix/cli-site/src/components/DevCommand/DevEnvironment.tsx:46:30)
+caused by: Error: Missing master page
+    at getSiteDocument (/usr/local/share/npm-global/lib/node_modules/node_modules/@wix/anyide-cli-file-structure/dist/document/document.js:16:15)
+Error Info
+{}
