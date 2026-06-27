@@ -1,26 +1,11 @@
-import Head from 'next/head';
+import React from 'react';
 import Link from 'next/link';
+import Layout from '../components/Layout';
 
 export default function About() {
   return (
-    <>
-      <Head>
-        <title>About Us - RAPA</title>
-        <meta name="description" content="Learn about the Russell Association for the Performing Arts - Founded in 1989, a local not-for-profit amateur theatre company" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
+    <Layout title="About Us - RAPA">
       <div className="about-page">
-        {/* Navigation */}
-        <nav className="about-nav">
-          <div className="container">
-            <Link href="/" className="back-link">
-              ← Back to Home
-            </Link>
-          </div>
-        </nav>
-
         {/* Hero Section */}
         <header className="about-hero">
           <div className="container">
@@ -145,27 +130,8 @@ export default function About() {
           </div>
         </main>
 
-        {/* Footer */}
-        <footer className="about-footer">
-          <div className="container">
-            <div className="footer-content">
-              <div className="footer-nav">
-                <Link href="/" className="footer-link">
-                  Home
-                </Link>
-                <Link href="/blog" className="footer-link">
-                  Blog
-                </Link>
-                <Link href="/board" className="footer-link">
-                  Board Members
-                </Link>
-              </div>
-              <p>&copy; 2025 Russell Association for the Performing Arts</p>
-            </div>
-          </div>
-        </footer>
       </div>
-    </>
+    </Layout>
   );
 }
 

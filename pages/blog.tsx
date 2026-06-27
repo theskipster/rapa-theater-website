@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getWixClient } from '../lib/wix-client';
+import Layout from '../components/Layout';
 import Head from 'next/head';
 import Link from 'next/link';
 import { posts } from '@wix/blog';
@@ -95,7 +96,7 @@ export default function Blog() {
               author: {
                 name: 'RAPA Team'
               },
-              coverImageUrl: 'https://via.placeholder.com/800x400/722f37/f8f6f1?text=Welcome+to+RAPA+Blog',
+              coverImageUrl: 'https://placehold.co/800x400/722f37/f8f6f1?text=Welcome+to+RAPA+Blog',
               minutesToRead: 3
             },
             {
@@ -107,7 +108,7 @@ export default function Blog() {
               author: {
                 name: 'Sarah Johnson'
               },
-              coverImageUrl: 'https://via.placeholder.com/800x400/722f37/f8f6f1?text=Behind+the+Scenes',
+              coverImageUrl: 'https://placehold.co/800x400/722f37/f8f6f1?text=Behind+the+Scenes',
               minutesToRead: 5
             },
             {
@@ -119,7 +120,7 @@ export default function Blog() {
               author: {
                 name: 'Michael Chen'
               },
-              coverImageUrl: 'https://via.placeholder.com/800x400/722f37/f8f6f1?text=Meet+Our+Directors',
+              coverImageUrl: 'https://placehold.co/800x400/722f37/f8f6f1?text=Meet+Our+Directors',
               minutesToRead: 4
             }
           ];
@@ -159,24 +160,12 @@ export default function Blog() {
   }
 
   return (
-    <>
+    <Layout title="Blog - RAPA" showFooter={true}>
       <Head>
-        <title>Blog - RAPA</title>
         <meta name="description" content="Stay updated with the latest news and stories from the Russell Association for the Performing Arts" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="blog-page">
-        {/* Navigation */}
-        <nav className="blog-nav">
-          <div className="container">
-            <Link href="/" className="back-link">
-              ← Back to Home
-            </Link>
-          </div>
-        </nav>
-
+      <div className="blog-page" style={{ paddingTop: '5.5rem' }}>
         {/* Hero Section */}
         <header className="blog-hero">
           <div className="container">
@@ -250,20 +239,8 @@ export default function Blog() {
             )}
           </div>
         </main>
-
-        {/* Footer */}
-        <footer className="blog-footer">
-          <div className="container">
-            <div className="footer-content">
-              <p>&copy; 2025 Russell Association for the Performing Arts</p>
-              <Link href="/" className="footer-link">
-                Back to Home
-              </Link>
-            </div>
-          </div>
-        </footer>
       </div>
-    </>
+    </Layout>
   );
 }
 

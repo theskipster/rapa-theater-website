@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { getWixClient, extractEventData } from '../../lib/wix-client';
+import { getWixClient, extractEventData, getPerformanceType } from '../../lib/wix-client';
 import { WixMember, MemberRole, EnrichedMember, getMembersByRole, getMembersByRoleWix } from '../../lib/member-types';
+import Layout from '../../components/Layout';
 import Head from 'next/head';
 import Link from 'next/link';
 
@@ -14,6 +15,7 @@ interface Event {
   _id?: string;
   title?: string;
   description?: string;
+  mainImage?: string;
   scheduling?: {
     config?: {
       startDate?: string;
@@ -32,6 +34,7 @@ interface Event {
       };
     };
   };
+  photos?: string[];
 }
 
 interface PerformanceCrew {
@@ -51,7 +54,18 @@ export default function PerformanceDetail() {
     producers: []
   });
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);  useEffect(() => {
+  const [error, setError] = useState<string | null>(null);
+
+  const mockGallery = [
+    'https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?auto=format&fit=crop&q=80&w=400',
+    'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&q=80&w=400',
+    'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&q=80&w=400',
+    'https://images.unsplash.com/photo-1516307364728-22f127e72b4f?auto=format&fit=crop&q=80&w=400',
+    'https://images.unsplash.com/photo-1503095391755-14144b6969FC?auto=format&fit=crop&q=80&w=400',
+    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=400'
+  ];
+
+  useEffect(() => {
     // Wait for router to be ready and ensure we have an id
     if (!router.isReady || !id || typeof id !== 'string') {
       if (!router.isReady) return; // Still loading router
@@ -84,6 +98,7 @@ export default function PerformanceDetail() {
             _id: extractedData._id,
             title: extractedData.title,
             description: extractedData.description,
+            mainImage: extractedData.mainImage,
             scheduling: {
               config: {
                 startDate: extractedData.startDate,
@@ -101,7 +116,8 @@ export default function PerformanceDetail() {
                   currency: 'CAD'
                 }
               }
-            }
+            },
+            photos: id.startsWith('past-') ? mockGallery : undefined
           };
           setEvent(convertedEvent);
           console.log('Successfully fetched and converted event from Wix:', convertedEvent);
@@ -113,10 +129,11 @@ export default function PerformanceDetail() {
             _id: id as string,
             title: `Performance ${id}`,
             description: 'A spectacular performance showcasing the talents of our local artists. Join us for an unforgettable evening of entertainment.',
+            mainImage: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&q=80&w=1200',
             scheduling: {
               config: {
-                startDate: '2025-08-15T19:30:00.000Z',
-                endDate: '2025-08-15T22:00:00.000Z'
+                startDate: '2026-08-15T19:30:00.000Z',
+                endDate: '2026-08-15T22:00:00.000Z'
               }
             },
             location: {
@@ -130,7 +147,8 @@ export default function PerformanceDetail() {
                   currency: 'CAD'
                 }
               }
-            }
+            },
+            photos: id.startsWith('past-') ? mockGallery : undefined
           };
           setEvent(fallbackEvent);
         }
@@ -187,7 +205,7 @@ export default function PerformanceDetail() {
             profile: {
               firstName: 'Sarah',
               lastName: 'Johnson',
-              picture: { url: 'https://via.placeholder.com/200x200/722f37/f8f6f1?text=SJ' }
+              picture: { url: 'https://placehold.co/200x200/722f37/f8f6f1?text=SJ' }
             },
             customFields: {
               bio: 'Sarah has been performing with RAPA for over 8 years and brings passion and dedication to every role.',
@@ -314,187 +332,148 @@ export default function PerformanceDetail() {
     eventIcon = "🧠";
   }
 
+  const details = getPerformanceType(event);
+  const eventImage = event.mainImage || details.fallbackImage;
+  const combinedCrew = [...crew.directors, ...crew.producers];
+
+  const duplicateSet = (arr: any[]) => {
+    if (!arr || arr.length === 0) return [];
+    let result = [...arr];
+    while (result.length < 24) {
+      result = [...result, ...arr];
+    }
+    return result;
+  };
+
   return (
-    <>
-      <Head>
-        <title>{event.title} - RAPA</title>
-        <meta name="description" content={event.description || `${event.title} - Russell Association for the Performing Arts`} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+    <Layout title={`${event.title} - RAPA`} showFooter={false}>
+      <div className="home-unscrollable-wrapper">
+        
+        {/* Stage Marquee Component with dynamic performance background image */}
+        <header className={`stage-marquee ${event?.photos && event.photos.length > 0 ? 'has-photos-layout' : ''}`} style={{ backgroundImage: `url(${eventImage})` }}>
+          <div className="stage-spotlight-beam beam-left" />
+          <div className="stage-spotlight-beam beam-right" />
 
-      <div className="performance-detail-page">
-        {/* Navigation */}
-        <nav className="performance-nav">
-          <div className="container">
-            <Link href="/" className="back-link">
-              ← Back to All Performances
-            </Link>
-          </div>
-        </nav>
-
-        {/* Hero Section */}
-        <header className="performance-hero">
-          <div className="container">
-            <div className="performance-hero-content">
-              <div className="performance-category">
-                <span className="category-icon">{eventIcon}</span>
-                <span className="category-text">{eventType}</span>
-              </div>
-              <h1 className="performance-title">{event.title}</h1>
-              {event.description && (
-                <p className="performance-description">{event.description}</p>
-              )}
-
-              <div className="performance-details-grid">
-                {event.scheduling?.config?.startDate && (
-                  <div className="detail-item">
-                    <h3>Date & Time</h3>
-                    <p className="detail-date">
-                      {new Date(event.scheduling.config.startDate).toLocaleDateString('en-US', {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                      })}
-                    </p>
-                    <p className="detail-time">
-                      {new Date(event.scheduling.config.startDate).toLocaleTimeString([], {
-                        hour: '2-digit',
-                        minute: '2-digit'
-                      })}
-                    </p>
+          {/* Center Details Card */}
+          <div className="now-playing-wrapper">
+            <div className="now-playing-container">
+              <div className="now-playing-content">
+                <span className="badge-now-playing">{eventType}</span>
+                <h1 className="now-playing-title">{event.title}</h1>
+                <p className="now-playing-desc">{event.description}</p>
+                
+                {event.location?.name && (
+                  <div className="now-playing-location">
+                    <span>📍 {event.location.name}</span>
                   </div>
                 )}
-
-                {event.location && (
-                  <div className="detail-item">
-                    <h3>Venue</h3>
-                    <p className="detail-venue">{event.location.name}</p>
-                    {event.location.address && (
-                      <p className="detail-address">{event.location.address}</p>
-                    )}
-                  </div>
-                )}
-
-                <div className="detail-item">
-                  <h3>Tickets</h3>
-                  <button className="ticket-button">
-                    Reserve Your Seats
-                  </button>
-                </div>
               </div>
             </div>
+
+            {/* Showtime slots as CTA buttons outside, under, aligned to the right */}
+            {event.scheduling?.config?.startDate && (
+              <div className="showtime-slots-container-outside">
+                {[
+                  (() => {
+                    const d = new Date(event.scheduling.config.startDate);
+                    return d;
+                  })(),
+                  (() => {
+                    const d = new Date(event.scheduling.config.startDate);
+                    d.setDate(d.getDate() + 1);
+                    return d;
+                  })(),
+                  (() => {
+                    const d = new Date(event.scheduling.config.startDate);
+                    d.setDate(d.getDate() + 2);
+                    d.setHours(14, 0, 0, 0); // Sunday Matinee at 2:00 PM
+                    return d;
+                  })()
+                ].map((date, idx) => {
+                  const dayName = date.toLocaleDateString([], { weekday: 'short' });
+                  const monthDay = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+                  const year = date.getFullYear();
+                  const timeStr = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                  return (
+                    <div key={idx} className="showtime-slot-card-button" style={{ border: '1px solid rgba(212, 175, 55, 0.25)' }}>
+                      <span className="slot-single-line">
+                        {dayName}, {monthDay}, {year} <span className="slot-time-part">{timeStr}</span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Rotating horizontal gallery stream for past productions / shows with photos */}
+          {event?.photos && event.photos.length > 0 && (
+            <div className="rotating-gallery-wrapper">
+              <div className="rotating-gallery-track">
+                {[...event.photos, ...event.photos, ...event.photos].map((imgUrl, idx) => (
+                  <div key={idx} className="gallery-slide">
+                    <img src={imgUrl} alt="Performance Snapshot" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Double Cast & Crew Sliding Panels at the Bottom */}
+          <div className="cast-crew-sliders-container">
+            {crew.actors.length > 0 && (
+              <div className="slider-wrapper track-left-to-right">
+                <span className="slider-track-label">Cast</span>
+                <div className="slider-track-track">
+                  {duplicateSet(crew.actors).map((member, idx) => (
+                    <Link 
+                      key={`${member._id}-cast-${idx}`} 
+                      href={`/person/${member._id}`}
+                      className="thumbnail-card" 
+                      title={`${member.displayName} - ${member.currentRoles.find(r => r.role === 'actor')?.specificRole || 'Actor'}`}
+                    >
+                      <img src={member.profilePicture} alt={member.displayName} className="thumbnail-img" />
+                      <div className="thumbnail-hover-overlay">
+                        <span className="thumbnail-title">{member.displayName}</span>
+                        <span style={{ fontSize: '0.65rem', color: '#d4af37', display: 'block', marginTop: '0.2rem' }}>
+                          {member.currentRoles.find(r => r.role === 'actor')?.specificRole || 'Actor'}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {combinedCrew.length > 0 && (
+              <div className="slider-wrapper track-right-to-left">
+                <span className="slider-track-label">Production</span>
+                <div className="slider-track-track">
+                  {duplicateSet(combinedCrew).map((member, idx) => {
+                    const roleStr = member.currentRoles.find(r => r.role === 'director' || r.role === 'producer')?.specificRole || 'Crew';
+                    return (
+                      <Link 
+                        key={`${member._id}-crew-${idx}`} 
+                        href={`/person/${member._id}`}
+                        className="thumbnail-card" 
+                        title={`${member.displayName} - ${roleStr}`}
+                      >
+                        <img src={member.profilePicture} alt={member.displayName} className="thumbnail-img" />
+                        <div className="thumbnail-hover-overlay">
+                          <span className="thumbnail-title">{member.displayName}</span>
+                          <span style={{ fontSize: '0.65rem', color: '#d4af37', display: 'block', marginTop: '0.2rem' }}>
+                            {roleStr}
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </header>
-
-        {/* About Section */}
-        {event.description && (
-          <section className="about-performance">
-            <div className="container">
-              <h2 className="section-title">About This Performance</h2>
-              <div className="about-content">
-                <p className="performance-description-full">{event.description}</p>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Cast & Crew Section */}
-        <main className="performance-content">
-          <div className="container">
-            {/* Directors */}
-            {crew.directors.length > 0 && (
-              <section className="crew-section">
-                <h2 className="section-title">Direction</h2>
-                <div className="crew-grid">
-                  {crew.directors.map((member) => (
-                    <div key={member._id} className="crew-member-card">
-                      <div className="member-photo">
-                        <img src={member.profilePicture} alt={member.displayName} />
-                      </div>
-                      <div className="member-info">
-                        <h3 className="member-name">{member.displayName}</h3>
-                        <p className="member-role">
-                          {member.currentRoles.find(r => r.role === 'director')?.specificRole || 'Director'}
-                        </p>
-                        {member.bio && <p className="member-bio">{member.bio}</p>}
-                        {member.yearsWithRapa && (
-                          <p className="member-experience">{member.yearsWithRapa} years with RAPA</p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Cast */}
-            {crew.actors.length > 0 && (
-              <section className="crew-section">
-                <h2 className="section-title">Cast</h2>
-                <div className="crew-grid">
-                  {crew.actors.map((member) => (
-                    <div key={member._id} className="crew-member-card">
-                      <div className="member-photo">
-                        <img src={member.profilePicture} alt={member.displayName} />
-                      </div>
-                      <div className="member-info">
-                        <h3 className="member-name">{member.displayName}</h3>
-                        <p className="member-role">
-                          {member.currentRoles.find(r => r.role === 'actor')?.specificRole || 'Actor'}
-                        </p>
-                        {member.bio && <p className="member-bio">{member.bio}</p>}
-                        {member.yearsWithRapa && (
-                          <p className="member-experience">{member.yearsWithRapa} years with RAPA</p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Producers */}
-            {crew.producers.length > 0 && (
-              <section className="crew-section">
-                <h2 className="section-title">Production</h2>
-                <div className="crew-grid">
-                  {crew.producers.map((member) => (
-                    <div key={member._id} className="crew-member-card">
-                      <div className="member-photo">
-                        <img src={member.profilePicture} alt={member.displayName} />
-                      </div>
-                      <div className="member-info">
-                        <h3 className="member-name">{member.displayName}</h3>
-                        <p className="member-role">
-                          {member.currentRoles.find(r => r.role === 'producer')?.specificRole || 'Producer'}
-                        </p>
-                        {member.bio && <p className="member-bio">{member.bio}</p>}
-                        {member.yearsWithRapa && (
-                          <p className="member-experience">{member.yearsWithRapa} years with RAPA</p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        </main>
-
-        {/* Footer */}
-        <footer className="performance-footer">
-          <div className="container">
-            <div className="footer-content">
-              <p>&copy; 2025 Russell Association for the Performing Arts</p>
-              <Link href="/" className="footer-link">
-                View All Performances
-              </Link>
-            </div>
-          </div>
-        </footer>
       </div>
-    </>
+    </Layout>
   );
 }

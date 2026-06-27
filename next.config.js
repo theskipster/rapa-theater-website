@@ -18,8 +18,8 @@ const nextConfig = {
   },
   // Use standalone output for deployment compatibility
   output: 'standalone',
-  // Custom webpack config to handle problematic dependencies
-  webpack: (config, { isServer }) => {
+  // Custom webpack config to handle problematic dependencies and watch options
+  webpack: (config, { dev, isServer }) => {
     if (isServer) {
       // Skip problematic modules during server-side rendering
       config.externals = config.externals || [];
@@ -27,6 +27,16 @@ const nextConfig = {
         '@wix/ricos': 'commonjs @wix/ricos'
       });
     }
+
+    // Enable polling in dev mode to support dynamic hot reloading on network mounts/CIFS shares
+    if (dev) {
+      config.watchOptions = {
+        ...config.watchOptions,
+        poll: 800, // Poll for changes every 800ms
+        aggregateTimeout: 300, // Delay before rebuilding
+      };
+    }
+
     return config;
   },
 }
