@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getWixClient } from '../lib/wix-client';
 import { getMembersByRoleWix, WixMember, MemberRole, EnrichedMember, getBoardMembers } from '../lib/member-types';
+import Layout from '../components/Layout';
 import Head from 'next/head';
 import Link from 'next/link';
 
@@ -96,7 +97,7 @@ export default function BoardPage() {
             profile: {
               firstName: 'Margaret',
               lastName: 'Wilson',
-              picture: { url: 'https://via.placeholder.com/200x200/722f37/f8f6f1?text=MW' }
+              picture: { url: 'https://placehold.co/200x200/722f37/f8f6f1?text=MW' }
             },
             contactDetails: {
               emails: ['president@rapa-russell.ca']
@@ -223,24 +224,12 @@ export default function BoardPage() {
   }
 
   return (
-    <>
+    <Layout title="Board of Directors - RAPA" showFooter={true}>
       <Head>
-        <title>Board of Directors - RAPA</title>
         <meta name="description" content="Meet the dedicated board members who guide the Russell Association for the Performing Arts." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="board-page">
-        {/* Navigation */}
-        <nav className="board-nav">
-          <div className="container">
-            <Link href="/" className="back-link">
-              ← Back to Home
-            </Link>
-          </div>
-        </nav>
-
+      <div className="board-page" style={{ paddingTop: '5.5rem' }}>
         {/* Hero Section */}
         <header className="board-hero">
           <div className="container">
@@ -349,18 +338,7 @@ export default function BoardPage() {
             </div>
           </section>
         </main>
-
-        {/* Footer */}
-        <footer className="board-footer">
-          <div className="container">
-            <div className="footer-content">
-              <Link href="/" className="footer-link">Return to Home</Link>
-              <Link href="/contact" className="footer-link">Contact Us</Link>
-              <Link href="/about" className="footer-link">About RAPA</Link>
-            </div>
-          </div>
-        </footer>
       </div>
-    </>
+    </Layout>
   );
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { getWixClient } from '../../lib/wix-client';
+import Layout from '../../components/Layout';
 import Head from 'next/head';
 import Link from 'next/link';
 import { posts } from '@wix/blog';
@@ -147,7 +148,7 @@ export default function BlogPost() {
             author: {
               name: 'RAPA Team'
             },
-            coverImageUrl: 'https://via.placeholder.com/1200x600/722f37/f8f6f1?text=RAPA+Blog+Post',
+            coverImageUrl: 'https://placehold.co/1200x600/722f37/f8f6f1?text=RAPA+Blog+Post',
             minutesToRead: 5,
             richContent: {
               nodes: [
@@ -223,23 +224,18 @@ export default function BlogPost() {
   }
 
   return (
-    <>
+    <Layout title={`${post.title} - RAPA Blog`} showFooter={true}>
       <Head>
-        <title>{post.title} - RAPA Blog</title>
         <meta name="description" content={post.excerpt || `${post.title} - Russell Association for the Performing Arts Blog`} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="blog-post-page">
-        {/* Navigation */}
-        <nav className="blog-post-nav">
-          <div className="container">
-            <Link href="/blog" className="back-link">
-              ← Back to Blog
-            </Link>
-          </div>
-        </nav>
+      <div className="blog-post-page" style={{ paddingTop: '5.5rem' }}>
+        {/* Navigation back helper */}
+        <div className="container" style={{ maxWidth: '800px', margin: '2rem auto 0', padding: '0 1rem' }}>
+          <Link href="/blog" className="back-link" style={{ color: 'var(--secondary-gold)', textDecoration: 'none', fontWeight: '600' }}>
+            ← Back to Stories
+          </Link>
+        </div>
 
         {/* Hero Section */}
         <header className="blog-post-hero">
@@ -307,24 +303,7 @@ export default function BlogPost() {
             </article>
           </div>
         </main>
-
-        {/* Footer */}
-        <footer className="blog-post-footer">
-          <div className="container">
-            <div className="footer-content">
-              <div className="footer-nav">
-                <Link href="/blog" className="footer-link">
-                  ← Back to Blog
-                </Link>
-                <Link href="/" className="footer-link">
-                  Home
-                </Link>
-              </div>
-              <p>&copy; 2025 Russell Association for the Performing Arts</p>
-            </div>
-          </div>
-        </footer>
       </div>
-    </>
+    </Layout>
   );
 }

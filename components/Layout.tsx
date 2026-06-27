@@ -6,9 +6,14 @@ import { useRouter } from 'next/router';
 interface LayoutProps {
   children: React.ReactNode;
   title?: string;
+  showFooter?: boolean;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, title = 'RAPA - Russell Association for the Performing Arts' }) => {
+const Layout: React.FC<LayoutProps> = ({ 
+  children, 
+  title = 'RAPA - Russell Association for the Performing Arts',
+  showFooter = true
+}) => {
   const router = useRouter();
   
   const isActivePage = (path: string) => {
@@ -37,13 +42,8 @@ const Layout: React.FC<LayoutProps> = ({ children, title = 'RAPA - Russell Assoc
               </Link>
             </li>
             <li>
-              <Link href="/about" className={`nav-link ${isActivePage('/about') ? 'active' : ''}`}>
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/board" className={`nav-link ${isActivePage('/board') ? 'active' : ''}`}>
-                Board
+              <Link href="/auditions" className={`nav-link ${isActivePage('/auditions') ? 'active' : ''}`}>
+                Auditions
               </Link>
             </li>
             <li>
@@ -52,17 +52,16 @@ const Layout: React.FC<LayoutProps> = ({ children, title = 'RAPA - Russell Assoc
               </Link>
             </li>
             <li>
-              <Link href="/profile" className={`nav-link ${isActivePage('/profile') ? 'active' : ''}`}>
-                Profile
+              <Link href="/board" className={`nav-link ${isActivePage('/board') ? 'active' : ''}`}>
+                Board
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className={`nav-link ${isActivePage('/about') ? 'active' : ''}`}>
+                About
               </Link>
             </li>
           </ul>
-
-          <div className="nav-actions">
-            <Link href="/auth/login" className="nav-cta">
-              Join RAPA
-            </Link>
-          </div>
         </div>
       </nav>
 
@@ -70,25 +69,19 @@ const Layout: React.FC<LayoutProps> = ({ children, title = 'RAPA - Russell Assoc
         {children}
       </main>
 
-      <footer className="footer">
-        <div className="footer-content">
-          <div className="footer-logo">
-            <img src="/logo.png" alt="RAPA Logo" className="footer-logo-img" />
+      {showFooter ? (
+        <footer className="footer" style={{ padding: '2rem 0', background: 'rgba(10, 8, 12, 0.45)', borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
+          <div className="footer-content" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+            <p style={{ margin: 0, fontSize: '0.85rem', color: '#ebdbe0', fontFamily: 'Outfit, sans-serif', letterSpacing: '0.5px' }}>
+              &copy; 2026 Russell Association for the Performing Arts. All rights reserved.
+            </p>
           </div>
-          <div className="footer-info">
-            <h3>Russell Association for the Performing Arts</h3>
-            <p>Celebrating theater, music, and the arts in our community</p>
-          </div>
-          <div className="footer-links">
-            <Link href="/about">About</Link>
-            <Link href="/board">Board</Link>
-            <Link href="/blog">News & Events</Link>
-          </div>
-          <div className="footer-bottom">
-            <p>&copy; 2024 Russell Association for the Performing Arts. All rights reserved.</p>
-          </div>
+        </footer>
+      ) : (
+        <div className="global-copyright-simple">
+          <p>&copy; 2026 Russell Association for the Performing Arts. All rights reserved.</p>
         </div>
-      </footer>
+      )}
     </>
   );
 };

@@ -62,7 +62,7 @@ export default function LoginPage() {
               firstName: 'Sarah',
               lastName: 'Johnson',
               email: 'sarah.johnson@email.com',
-              photo: 'https://via.placeholder.com/200x200/722f37/f8f6f1?text=SJ',
+              photo: 'https://placehold.co/200x200/722f37/f8f6f1?text=SJ',
               bio: 'Sarah has been performing with RAPA for over 8 years and brings passion and dedication to every role. She enjoys both dramatic and comedic performances.',
               yearsWithRapa: 8,
               roles: [
@@ -76,7 +76,7 @@ export default function LoginPage() {
               firstName: 'Michael',
               lastName: 'Torres',
               email: 'michael.torres@email.com',
-              photo: 'https://via.placeholder.com/200x200/722f37/f8f6f1?text=MT',
+              photo: 'https://placehold.co/200x200/722f37/f8f6f1?text=MT',
               bio: 'Michael is a seasoned director with a passion for bringing stories to life on stage. He has directed over 15 productions with RAPA.',
               yearsWithRapa: 12,
               roles: [
@@ -91,7 +91,7 @@ export default function LoginPage() {
               firstName: 'Demo',
               lastName: 'User',
               email: credentials.email,
-              photo: 'https://via.placeholder.com/200x200/722f37/f8f6f1?text=DU',
+              photo: 'https://placehold.co/200x200/722f37/f8f6f1?text=DU',
               bio: 'Welcome to RAPA! Update your bio to tell us about yourself.',
               yearsWithRapa: 1,
               roles: [

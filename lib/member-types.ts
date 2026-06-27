@@ -69,7 +69,7 @@ export function getProfilePicture(member: WixMember): string {
   // Generate placeholder with initials
   const name = getDisplayName(member);
   const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
-  return `https://via.placeholder.com/200x200/722f37/f8f6f1?text=${initials}`;
+  return `https://placehold.co/200x200/722f37/f8f6f1?text=${initials}`;
 }
 
 export function getMembersByRole(
